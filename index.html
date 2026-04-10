@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>新手引导</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scene" id="scene">
+  <img class="bg" id="bgImg" src="assets/CodeBuddyAssets/782_569/2.png" alt="bg">
+  <div class="bg-overlay" id="bgOverlay"></div>
+  <div class="emo-deco" id="emoDeco"></div>
+  <img class="character char-left" id="charLeft" src="assets/CodeBuddyAssets/782_569/3.png" alt="左侧角色">
+  <img class="character char-right" id="charRight" src="assets/CodeBuddyAssets/782_570/28.png" alt="右侧角色">
+  <div class="dialogue-area" id="dialogueArea">
+    <div class="dialogue-gradient"></div>
+    <div class="char-name-wrapper pos-normal" id="nameWrapper">
+      <div class="name-line name-line--left"></div>
+      <span class="char-name" id="charName"></span>
+      <div class="name-line name-line--right"></div>
+    </div>
+    <div class="dialogue-text-wrapper pos-normal" id="dialogueTextWrapper">
+      <span class="dialogue-text" id="dialogueText"></span>
+      <span class="typing-cursor" id="typingCursor">|</span>
+    </div>
+    <img class="arrow-indicator" id="arrow" src="assets/CodeBuddyAssets/782_569/1.svg" alt="next">
+  </div>
+  <div class="click-hint" id="clickHint"><span>— 点击屏幕开始 —</span></div>
+</div>
+
+<div class="guide-scene" id="guideScene">
+  <div class="guide-canvas">
+    <img class="guide-bg" src="assets/CodeBuddyAssets/782_577/3.png" alt="guide-bg">
+    <img class="guide-bg-next" src="" alt="guide-bg-next">
+    <img class="guide-bottom-char" src="assets/CodeBuddyAssets/782_577/4.png" alt="character">
+    <div class="joystick-wrap">
+      <div class="joystick-ring"></div>
+      <div class="joystick-ball"></div>
+    </div>
+    <div class="guide-prompt">
+      <img class="guide-char-avatar" src="assets/CodeBuddyAssets/41_1138/5.png" alt="角色头像">
+      <img class="guide-deco-upper" src="assets/CodeBuddyAssets/41_1138/2.svg" alt="装饰">
+      <img class="guide-deco-lower" src="assets/CodeBuddyAssets/41_1138/3.svg" alt="装饰">
+      <img class="guide-text-bg" src="assets/CodeBuddyAssets/41_1138/1.svg" alt="文字背景">
+      <div class="guide-glow-bar"></div>
+      <div class="guide-text-wrap">
+        <span class="guide-text">推动左摇杆进行移动</span>
+      </div>
+    </div>
+    <img class="guide-right-char" src="assets/CodeBuddyAssets/782_579/5.png" alt="right-char">
+    <img class="guide-side-char" src="assets/CodeBuddyAssets/782_581/5.png" alt="side-char">
+    <img class="guide-gold-arrow" src="assets/CodeBuddyAssets/92_1840/2.png" alt="gold-arrow">
+  </div>
+</div>
+
+<!-- Frame 24 NPC场景 (Frame 19-26) -->
+<div class="frame24-scene" id="frame24Scene">
+  <div class="frame24-canvas">
+    <img class="frame24-bg" id="frame24Bg" src="assets/CodeBuddyAssets/41_2934/2.png" alt="bg">
+    
+    <!-- 对话覆盖层 -->
+    <div class="frame24-dialogue-overlay">
+      <div class="frame24-overlay-bg"></div>
+      <div class="frame24-dialogue-gradient"></div>
+      <div class="frame24-name-wrapper">
+        <div class="frame24-name-line frame24-name-line--left"></div>
+        <span class="frame24-speaker-name">奥利奥策划</span>
+        <div class="frame24-name-line frame24-name-line--right"></div>
+      </div>
+      <div class="frame24-dialogue-text-wrapper">
+        <span class="frame24-dialogue-text"></span>
+        <span class="frame24-typing-cursor">|</span>
+      </div>
+      <img class="frame24-dialogue-arrow" id="frame24Arrow" src="assets/CodeBuddyAssets/41_2934/1.svg" alt="arrow">
+    </div>
+    
+    <!-- NPC 角色 -->
+    <img class="frame24-npc-main" src="assets/CodeBuddyAssets/41_2934/4.png" alt="npc">
+    <img class="frame24-npc-second" src="assets/CodeBuddyAssets/41_2935/5.png" alt="npc2">
+    
+    <!-- 手电筒效果 -->
+    <div class="frame24-flashlight-wrap" id="frame24FlashlightWrap">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+      <img class="frame24-flashlight-beam" src="" alt="beam">
+    </div>
+    <img class="frame24-flashlight-icon" id="frame24FlashlightIcon" src="" alt="flashlight">
+    
+    <!-- 对话角色图片 (显示在对话框左侧) -->
+    <img class="frame24-dialogue-char" id="frame24DialogueChar" src="" alt="char">
+    
+    <!-- 危险场景红色光晕 -->
+    <div class="frame24-danger-glow" id="frame24DangerGlow"></div>
+    
+    <!-- 战斗教程弹窗 -->
+    <div class="frame24-tutorial-modal" id="frame24TutorialModal">
+      <div class="frame24-tutorial-box">
+        <div class="frame24-tutorial-title" id="frame24TutorialTitle">战斗</div>
+        <img class="frame24-tutorial-img" id="frame24TutorialImg" src="" alt="tutorial">
+        <div class="frame24-tutorial-text" id="frame24TutorialText"></div>
+        <div class="frame24-tutorial-hint" id="frame24TutorialHint"></div>
+      </div>
+    </div>
+    
+    <!-- 武器选择高亮 -->
+    <div class="frame24-weapon-select" id="frame24WeaponSelect">
+      <img class="frame24-weapon-img" id="frame24WeaponImg" src="" alt="weapon">
+      <div class="frame24-weapon-border frame24-weapon-border-1"></div>
+      <div class="frame24-weapon-border frame24-weapon-border-2"></div>
+    </div>
+    <img class="frame24-weapon-arrow" id="frame24WeaponArrow" src="" alt="arrow">
+    
+    <!-- 攻击目标高亮 -->
+    <div class="frame24-attack-target" id="frame24AttackTarget">
+      <img class="frame24-attack-img" id="frame24AttackImg" src="" alt="target">
+      <div class="frame24-attack-border frame24-attack-border-1"></div>
+      <div class="frame24-attack-border frame24-attack-border-2"></div>
+    </div>
+    <img class="frame24-attack-arrow" id="frame24AttackArrow" src="" alt="arrow">
+    
+    <!-- 胜利横幅 -->
+    <img class="frame24-victory-banner" id="frame24VictoryBanner" src="" alt="victory">
+    
+    <!-- 装备选择高亮 -->
+    <div class="frame24-equip-select" id="frame24EquipSelect">
+      <img class="frame24-equip-img" id="frame24EquipImg" src="" alt="equip">
+      <div class="frame24-equip-border frame24-equip-border-1"></div>
+      <div class="frame24-equip-border frame24-equip-border-2"></div>
+    </div>
+    <img class="frame24-equip-arrow" id="frame24EquipArrow" src="" alt="arrow">
+    
+    <!-- NPC 头像 (圆形) -->
+    <img class="frame24-npc-head" id="frame24NpcHead" src="" alt="npc-head">
+    
+    <!-- 底部箭头按钮 -->
+    <img class="frame24-bottom-arrow" id="frame24BottomArrow" src="" alt="bottom-arrow">
+    
+    <!-- 左侧提示框 -->
+    <div class="frame24-prompt" id="frame24Prompt">
+      <img class="frame24-prompt-bg" src="assets/CodeBuddyAssets/41_2938/1.svg" alt="prompt-bg">
+      <img class="frame24-prompt-deco1" src="assets/CodeBuddyAssets/41_2938/2.svg" alt="deco">
+      <img class="frame24-prompt-deco2" src="assets/CodeBuddyAssets/41_2938/3.svg" alt="deco">
+      <div class="frame24-prompt-glow"></div>
+      <span class="frame24-prompt-text">进入蒜鸟驿站内部</span>
+    </div>
+    
+    <!-- Frame 24 黄色描边点击区域 -->
+    <div class="frame24-yellow-zone" id="frame24YellowZone">
+      <div class="frame24-yellow-glow"></div>
+    </div>
+    
+    <!-- 181x154 可点击图片 -->
+    <div class="frame24-action-img-wrap" id="frame24ActionWrap">
+      <img class="frame24-action-img" id="frame24ActionImg" src="assets/CodeBuddyAssets/41_2939/10.png" alt="action">
+      <div class="frame24-action-ripple"></div>
+    </div>
+    
+    <!-- 进入按钮 -->
+    <div class="frame24-enter-btn" id="frame24EnterBtn">
+      <img src="assets/CodeBuddyAssets/41_2939/8.png" alt="进入">
+    </div>
+    
+    <!-- 大箭头 (227x170 上下移动) -->
+    <img class="frame24-big-arrow" id="frame24BigArrow" src="assets/CodeBuddyAssets/41_2938/5.png" alt="big-arrow">
+    
+    <!-- NPC对话角色头像 -->
+    <img class="frame24-avatar" id="frame24Avatar" src="assets/CodeBuddyAssets/41_2938/6.png" alt="avatar">
+    
+    <!-- 传送点激活提示 -->
+    <div class="frame24-teleport-notice" id="frame24Teleport">
+      <img src="assets/CodeBuddyAssets/45_3094/2.png" alt="icon" class="frame24-teleport-icon">
+      <img src="assets/CodeBuddyAssets/45_3094/3.png" alt="text" class="frame24-teleport-text">
+    </div>
+    
+    <!-- 物品选择遮罩和高亮 -->
+    <div class="frame24-item-select-overlay" id="frame24ItemSelectOverlay"></div>
+    <div class="frame24-item-select-wrap" id="frame24ItemSelectWrap">
+      <img class="frame24-selected-item" id="frame24SelectedItem" src="" alt="selected">
+      <div class="frame24-select-border frame24-select-border-1"></div>
+      <div class="frame24-select-border frame24-select-border-2"></div>
+      <div class="frame24-select-border frame24-select-border-3"></div>
+    </div>
+    <img class="frame24-item-preview" id="frame24ItemPreview" src="" alt="preview">
+  </div>
+</div>
+
+<!-- 调试工具面板 -->
+<div class="debug-panel" id="debugPanel">
+  <div class="debug-toggle" id="debugToggle">🔧</div>
+  <div class="debug-content" id="debugContent">
+    <div class="debug-title">快速跳转</div>
+    <div class="debug-row">
+      <label>当前帧：<span id="debugCurrentFrame">1</span> / <span id="debugTotalFrames">--</span></label>
+    </div>
+    <div class="debug-row">
+      <input type="number" id="debugFrameInput" min="1" placeholder="输入帧号">
+      <button id="debugGoBtn">跳转</button>
+    </div>
+    <div class="debug-row debug-btns">
+      <button id="debugPrevBtn">◀ 上一帧</button>
+      <button id="debugNextBtn">下一帧 ▶</button>
+    </div>
+    <div class="debug-row">
+      <button id="debugFirst">第1帧</button>
+      <button id="debugLast">最后一帧</button>
+    </div>
+    <div class="debug-info" id="debugInfo"></div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+/* ============ Reset & Base ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:100vw;height:100vh;overflow:hidden;background:#000;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  font-family:"HYYouYuan","PingFang SC","Microsoft YaHei",sans-serif}
+
+/* ============ Scene ============ */
+.scene{position:relative;width:100vw;height:100vh;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+.bg-overlay{position:absolute;inset:0;background:rgba(0,0,0,.53);transition:background .6s ease}
+
+/* ============ Dialogue Area ============ */
+.dialogue-area{position:absolute;left:0;bottom:0;width:100%;height:38.8%;pointer-events:none;transition:height .4s ease}
+.dialogue-area.tall{height:47.5%}
+.dialogue-gradient{position:absolute;left:0;bottom:0;width:100%;height:70.5%;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.74) 100%)}
+
+/* ---- Name ---- */
+.char-name-wrapper{position:absolute;width:100%;display:flex;align-items:center;justify-content:center;
+  gap:12px;transition:top .3s ease,opacity .4s ease;opacity:0}
+.char-name-wrapper.visible{opacity:1}
+.char-name-wrapper.pos-normal{top:38.8%}
+.char-name-wrapper.pos-tall{top:50%}
+.name-line{width:clamp(80px,14%,230px);height:1.4px;flex-shrink:0}
+.name-line--left{background:linear-gradient(270deg,rgba(180,180,180,1) 0%,rgba(78,78,78,0) 100%)}
+.name-line--right{background:linear-gradient(90deg,rgba(180,180,180,1) 0%,rgba(78,78,78,0) 100%)}
+.char-name{font-size:clamp(16px,2.96vw,22.22px);font-weight:800;letter-spacing:1.38px;
+  background:linear-gradient(180deg,#fff 0%,#ccc 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
+
+/* ---- Dialogue Text ---- */
+.dialogue-text-wrapper{position:absolute;width:37.4%;left:50%;transform:translateX(-50%);
+  transition:top .3s ease;text-align:center;min-height:3em}
+.dialogue-text-wrapper.pos-normal{top:57.4%}
+.dialogue-text-wrapper.pos-tall{top:68.5%}
+.dialogue-text{font-size:clamp(14px,2.6vw,19.44px);
+  font-family:"FZLanTingYuanS-M-GB","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;letter-spacing:1.38px;line-height:1.7;display:inline}
+.text-white{background:linear-gradient(180deg,#fff 0%,#d0d0d0 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.text-highlight{background:#FFCC00;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text}
+
+/* Cursor */
+.typing-cursor{display:inline;background:#fff;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;animation:blink .6s step-end infinite}
+.typing-cursor.hidden{display:none}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ============ Emotion Decorators ============ */
+.emo-deco{position:absolute;pointer-events:none;z-index:5;
+  font-size:clamp(24px,4.2vw,40px);opacity:0;transition:none;
+  filter:drop-shadow(0 2px 12px rgba(255,255,255,.35))}
+.emo-deco.show{animation:emoPop .5s cubic-bezier(.34,1.56,.64,1) forwards,
+  emoFloat 2s ease-in-out .5s infinite}
+.emo-deco.hide{animation:emoFade .35s ease-out forwards}
+@keyframes emoPop{0%{opacity:0;transform:scale(0) rotate(-15deg)}
+  60%{opacity:1;transform:scale(1.3) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes emoFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes emoFade{to{opacity:0;transform:scale(.4) translateY(-20px)}}
+
+/* ============ Arrow Indicator ============ */
+.arrow-indicator{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);
+  width:clamp(24px,3vw,36px);opacity:0;pointer-events:none;transition:opacity .4s ease;
+  filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}
+.arrow-indicator.visible{opacity:1;animation:floatArrow 1.2s ease-in-out infinite}
+@keyframes floatArrow{0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(-10px)}}
+
+/* ============ Characters ============ */
+.character{position:absolute;bottom:0;image-rendering:-webkit-optimize-contrast;
+  transition:filter .5s ease,transform .5s ease,opacity .5s ease,width .5s ease;
+  transform-origin:bottom center}
+.char-left{left:13.78%;width:clamp(140px,14.13vw,230.53px);opacity:0;transform:translateY(30px)}
+.char-left.enlarged{width:clamp(170px,17.25vw,281.44px)}
+.char-left.enter{opacity:1;transform:translateY(0)}
+.char-right{right:20.68%;width:clamp(110px,11.37vw,185.38px);opacity:0;transform:translateY(30px)}
+.char-right.shrunk{width:clamp(88px,9.01vw,146.96px)}
+.char-right.enter{opacity:1;transform:translateY(0)}
+
+.character.speaking{animation:speaking .8s ease-in-out infinite}
+@keyframes speaking{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.01)}}
+.character.inactive{filter:brightness(.55)}
+.character.char-hidden{opacity:0!important;pointer-events:none}
+
+/* Emotion bursts */
+.character.emotion-surprise{animation:surprise .35s ease-out}
+@keyframes surprise{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.character.emotion-shake{animation:shake .4s ease-in-out}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.character.emotion-nod{animation:nod .5s ease-in-out}
+@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}}
+.character.emotion-jump{animation:jump .5s ease-out}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+.character.emotion-worry{animation:worry .5s ease-in-out}
+@keyframes worry{0%,100%{transform:scale(1) rotate(0)}25%{transform:scale(.97) rotate(-2deg)}75%{transform:scale(.97) rotate(2deg)}}
+
+/* ============ Click Hint ============ */
+.click-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;animation:pulse 2s ease-in-out infinite}
+.click-hint span{color:rgba(255,255,255,.7);font-size:18px;letter-spacing:3px}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.click-hint.hidden{display:none}
+
+/* ============ Scene Transitions ============ */
+.scene.fade-out{animation:fadeOut 1s ease forwards}
+@keyframes fadeOut{to{opacity:0}}
+.scene.screen-shake{animation:screenShake .35s ease-in-out}
+@keyframes screenShake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,1px)}80%{transform:translate(2px,-1px)}}
+
+/* ============ Guide Scene ============ */
+.guide-scene{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .8s ease;z-index:20}
+.guide-scene.active{opacity:1;pointer-events:auto}
+.guide-canvas{position:absolute;top:0;left:0;width:calc(100vh * 1631/750);height:100vh}
+.guide-bg{width:calc(100vh * 1631/750);height:100vh;left:0;top:0;position:absolute;transition:opacity 1.2s ease,transform 1.2s ease}
+.guide-bg-next{width:calc(100vh * 1631/750);height:100vh;left:0;top:0;position:absolute;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
+.guide-bg.crossfade-out{opacity:0;transform:scale(.96)}
+.guide-bg-next.crossfade-in{opacity:1;transform:scale(1)}
+
+.guide-bottom-char{width:calc(100vh * 452/750);height:calc(100vh * 257/750);left:0;top:calc(100vh * 503/750);position:absolute;animation:charSlide 2s ease-in-out infinite}
+@keyframes charSlide{0%,100%{transform:translate(0,0)}50%{transform:translate(calc(100vh * -40/750),calc(100vh * -40/750))}}
+
+.joystick-wrap{width:calc(100vh * 166.28/750);height:calc(100vh * 128/750);left:calc(100vh * 200/750);top:calc(100vh * 541.58/750);position:absolute;transform:rotate(-45deg);transform-origin:top left;opacity:.6}
+.joystick-ring{width:calc(100vh * 250/750);height:calc(100vh * 250/750);left:calc(100vh * -19.64/750);top:calc(100vh * -19.64/750);position:absolute;background:rgba(255,255,255,.2);border-radius:9999px;border:1.18px rgba(255,255,255,.19) solid}
+.joystick-ball{width:calc(100vh * 94/750);height:calc(100vh * 94/750);left:calc(100vh * 57.82/750);top:calc(100vh * 57.82/750);position:absolute;background:rgba(255,255,255,.9);border-radius:9999px}
+
+.guide-prompt{width:calc(100vh * 378/750);height:calc(100vh * 137/750);left:calc(100vh * 109/750);top:calc(100vh * 286/750);position:absolute;transition:left .6s ease,top .6s ease}
+.guide-char-avatar{width:calc(100vh * 107/750);height:calc(100vh * 125/750);left:calc(100vh * 12/750);top:calc(100vh * 8/750);position:absolute;transition:opacity .4s ease;z-index:4}
+.guide-deco-upper{left:calc(100vh * 114/750);top:calc(100vh * 16/750);position:absolute;transition:opacity .3s ease;z-index:3}
+.guide-deco-lower{left:calc(100vh * 124.15/750);top:calc(100vh * 33.77/750);position:absolute;transition:opacity .3s ease;z-index:3}
+.guide-text-bg{left:calc(100vh * 30/750);top:calc(100vh * 69/750);position:absolute;z-index:1}
+.guide-text-wrap{width:calc(100vh * 210/750);height:calc(100vh * 64/750);left:calc(100vh * 123/750);top:calc(100vh * 69/750);position:absolute;display:inline-block;vertical-align:middle;z-index:2}
+.guide-glow-bar{width:calc(100vh * 232/750);height:calc(100vh * 15/750);left:calc(100vh * 111/750);top:calc(100vh * 93/750);position:absolute;background:#00FF37;border-radius:calc(100vh * 17/750);filter:blur(calc(100vh * 21/750));z-index:0;pointer-events:none}
+.guide-text{background:#fff;color:transparent;-webkit-background-clip:text;background-clip:text;
+  font-size:calc(100vh * 22/750);font-family:"FZLanTingYuanS-M-GB","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;letter-spacing:1.38px;word-wrap:break-word}
+.guide-text-highlight{background:#FFCC00;color:transparent;-webkit-background-clip:text;background-clip:text;
+  font-size:calc(100vh * 22/750);font-family:"FZLanTingYuanS-M-GB","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;letter-spacing:1.38px}
+
+/* Guide completion */
+.guide-deco-upper.pop-in{animation:iconPopIn .45s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes iconPopIn{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+
+/* Shine burst */
+.shine-burst{position:absolute;left:calc(100vh * 114/750);top:calc(100vh * 16/750);width:calc(100vh * 36.72/750);height:calc(100vh * 36.72/750);pointer-events:none;z-index:20}
+.shine-burst::before{content:'';position:absolute;inset:-60%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(130,255,180,.6) 30%,rgba(80,220,140,.3) 55%,transparent 75%);
+  animation:flashBurst .6s ease-out forwards}
+.shine-burst::after{content:'';position:absolute;top:-30%;left:-120%;width:300%;height:160%;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 45%,rgba(200,255,220,.7) 50%,rgba(255,255,255,.85) 55%,transparent 70%);
+  animation:shineSweep .55s cubic-bezier(.25,.46,.45,.94) .1s forwards;opacity:0}
+@keyframes flashBurst{0%{transform:scale(.3);opacity:1}40%{transform:scale(1.8);opacity:.8}100%{transform:scale(2.5);opacity:0}}
+@keyframes shineSweep{0%{transform:translateX(-30%);opacity:0}15%{opacity:1}100%{transform:translateX(80%);opacity:0}}
+
+.star-sparkle{position:absolute;width:calc(100vh * 6/750);height:calc(100vh * 6/750);pointer-events:none;z-index:21}
+.star-sparkle::before,.star-sparkle::after{content:'';position:absolute;background:#fff;border-radius:1px}
+.star-sparkle::before{width:100%;height:18%;top:41%;left:0}
+.star-sparkle::after{height:100%;width:18%;left:41%;top:0}
+.star-sparkle{animation:sparkleFlash .5s ease-out forwards}
+@keyframes sparkleFlash{0%{transform:scale(0) rotate(0);opacity:1}50%{transform:scale(1.3) rotate(20deg);opacity:1}100%{transform:scale(0) rotate(45deg);opacity:0}}
+
+.guide-deco-upper.fade-away,.guide-deco-lower.fade-away{animation:elementFadeOut .45s ease-out forwards}
+.guide-text.fade-away,.guide-text-highlight.fade-away{animation:elementFadeOut .45s ease-out forwards}
+@keyframes elementFadeOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.85)}}
+
+/* Guide scene characters */
+.guide-right-char{width:calc(100vh * 784/750);height:calc(100vh * 461/750);left:calc(100vh * 742/750);top:calc(100vh * 278/750);position:absolute;opacity:0;transition:opacity .6s ease}
+.guide-right-char.active{opacity:1;animation:charSlide45 2.2s ease-in-out infinite}
+@keyframes charSlide45{0%,100%{transform:translate(0,0)}50%{transform:translate(calc(100vh * 35/750),calc(100vh * -35/750))}}
+.guide-side-char{width:calc(100vh * 227/750);height:calc(100vh * 170/750);left:calc(100vh * 1019/750);top:calc(100vh * 221/750);position:absolute;opacity:0;transition:opacity .6s ease}
+.guide-side-char.active{opacity:1;animation:charSlideV 2.2s ease-in-out infinite}
+@keyframes charSlideV{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(100vh * -30/750))}}
+.guide-right-char.fade-out{animation:none!important;opacity:0!important;transition:opacity .5s ease-out!important}
+
+.guide-gold-arrow{width:calc(100vh * 227/750);height:calc(100vh * 170/750);left:calc(100vh * 926/750);top:calc(100vh * 121/750);position:absolute;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.guide-gold-arrow.active{opacity:1;animation:goldArrowBounce 1.2s ease-in-out infinite}
+@keyframes goldArrowBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(100vh * 15/750))}}
+
+/* Shine entrance */
+.guide-deco-upper.shine-entrance,.guide-deco-lower.shine-entrance{animation:shineIconIn .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes shineIconIn{0%{opacity:0;transform:scale(.2) rotate(-15deg)}50%{opacity:1;transform:scale(1.2) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.guide-text.shine-text-in{animation:shineTextIn .6s ease-out forwards}
+@keyframes shineTextIn{0%{opacity:0;transform:translateX(calc(100vh * -15/750))}60%{opacity:1;transform:translateX(calc(100vh * 3/750))}100%{opacity:1;transform:translateX(0)}}
+
+/* Full text shine burst */
+.shine-text-burst{position:absolute;left:calc(100vh * 123/750);top:calc(100vh * 65/750);width:calc(100vh * 260/750);height:calc(100vh * 50/750);pointer-events:none;z-index:22;overflow:visible}
+.shine-text-burst::before{content:'';position:absolute;left:-20%;top:-80%;width:140%;height:260%;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.9) 0%,rgba(200,230,255,.5) 30%,rgba(150,200,255,.2) 55%,transparent 75%);
+  animation:textFlashBurst .65s ease-out forwards}
+.shine-text-burst::after{content:'';position:absolute;top:-50%;left:-100%;width:350%;height:200%;
+  background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.9) 42%,rgba(200,230,255,.7) 48%,rgba(255,255,255,.9) 54%,transparent 70%);
+  animation:textShineSweep .6s cubic-bezier(.22,.61,.36,1) .08s forwards;opacity:0}
+@keyframes textFlashBurst{0%{transform:scale(.2);opacity:1}35%{transform:scale(1.3);opacity:.85}100%{transform:scale(2);opacity:0}}
+@keyframes textShineSweep{0%{transform:translateX(-20%);opacity:0}12%{opacity:1}100%{transform:translateX(60%);opacity:0}}
+
+.text-star-sparkle{position:absolute;width:calc(100vh * 7/750);height:calc(100vh * 7/750);pointer-events:none;z-index:23}
+.text-star-sparkle::before,.text-star-sparkle::after{content:'';position:absolute;background:rgba(255,255,255,.95);border-radius:1px}
+.text-star-sparkle::before{width:100%;height:18%;top:41%;left:0}
+.text-star-sparkle::after{height:100%;width:18%;left:41%;top:0}
+.text-star-sparkle{animation:textSparkleFlash .55s ease-out forwards}
+@keyframes textSparkleFlash{0%{transform:scale(0) rotate(0);opacity:1}45%{transform:scale(1.5) rotate(25deg);opacity:1}100%{transform:scale(0) rotate(50deg);opacity:0}}
+
+/* ============ Frame 24 Scene ============ */
+.frame24-scene{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .8s ease;z-index:30}
+.frame24-scene.active{opacity:1;pointer-events:auto}
+.frame24-canvas{position:absolute;top:0;left:0;width:calc(100vh * 1631/750);height:100vh}
+.frame24-bg{width:calc(100vh * 1631/750);height:100vh;left:0;top:0;position:absolute;transition:opacity .3s ease}
+.frame24-bg.switching{opacity:0}
+
+/* Frame 24 对话覆盖层 */
+.frame24-dialogue-overlay{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:2}
+.frame24-dialogue-overlay.visible{opacity:1;pointer-events:auto}
+.frame24-dialogue-overlay.dark-scene .frame24-overlay-bg{background:rgba(0,0,0,.58)}
+.frame24-overlay-bg{position:absolute;inset:0;background:rgba(0,0,0,.53)}
+.frame24-dialogue-gradient{position:absolute;left:0;bottom:0;width:100%;height:calc(100vh * 291/750);
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.74) 100%)}
+
+/* Frame 24 角色名 */
+.frame24-name-wrapper{position:absolute;width:100%;bottom:calc(100vh * 180/750);display:flex;align-items:center;justify-content:center;gap:12px}
+.frame24-name-line{width:clamp(80px,14%,230px);height:1.4px;flex-shrink:0}
+.frame24-name-line--left{background:linear-gradient(270deg,rgba(180,180,180,1) 0%,rgba(78,78,78,0) 100%)}
+.frame24-name-line--right{background:linear-gradient(90deg,rgba(180,180,180,1) 0%,rgba(78,78,78,0) 100%)}
+.frame24-speaker-name{font-size:clamp(16px,2.96vw,22.22px);font-weight:800;letter-spacing:1.38px;
+  background:linear-gradient(180deg,#fff 0%,#ccc 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
+
+/* Frame 24 对话文本 */
+.frame24-dialogue-text-wrapper{position:absolute;width:37.4%;left:50%;transform:translateX(-50%);
+  bottom:calc(100vh * 80/750);text-align:center;min-height:3em}
+.frame24-dialogue-text{font-size:clamp(14px,2.6vw,19.44px);
+  font-family:"FZLanTingYuanS-M-GB","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;letter-spacing:1.38px;line-height:1.7;display:inline}
+.f24-text-white{background:linear-gradient(180deg,#fff 0%,#d0d0d0 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.f24-text-highlight{background:#FFCC00;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text}
+
+/* Frame 24 光标 */
+.frame24-typing-cursor{display:inline;background:#fff;-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;animation:blink .6s step-end infinite}
+.frame24-typing-cursor.hidden{display:none}
+
+/* Frame 24 对话箭头 (1.svg - 底部对话区域内居中) */
+.frame24-dialogue-arrow{position:absolute;left:50%;bottom:calc(100vh * (291 - 250)/750);transform:translateX(-50%);
+  width:calc(100vh * 32/750);height:auto;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.frame24-dialogue-arrow.visible{opacity:1;animation:floatArrowDown 1.2s ease-in-out infinite}
+@keyframes floatArrowDown{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(calc(100vh * 8/750))}}
+
+/* Frame 24 NPC角色 (全屏坐标：对话区域从 top:459px 开始) */
+.frame24-npc-main{position:absolute;left:calc(100vh * 225/750);top:calc(100vh * 459/750);
+  width:calc(100vh * 231/750);height:calc(100vh * 279/750);opacity:0;transition:opacity .5s ease;
+  z-index:1}
+.frame24-npc-main.visible{opacity:1}
+.frame24-npc-second{position:absolute;left:calc(100vh * 1108/750);top:calc(100vh * 519/750);
+  width:calc(100vh * 185/750);height:calc(100vh * 214/750);opacity:0;transition:opacity .5s ease;
+  animation:npcFloat2 2.2s ease-in-out infinite;z-index:3}
+.frame24-npc-second.visible{opacity:1}
+@keyframes npcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(100vh * -8/750))}}
+@keyframes npcFloat2{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(100vh * -10/750))}}
+
+/* 手电筒效果 */
+.frame24-flashlight-wrap{position:absolute;width:calc(100vh * 81/750);height:calc(100vh * 135/750);
+  opacity:0;pointer-events:none;z-index:8;transition:opacity .5s ease}
+.frame24-flashlight-wrap.visible{opacity:1}
+.frame24-flashlight-beam{position:absolute;opacity:0.8}
+.frame24-flashlight-icon{position:absolute;opacity:0;pointer-events:none;z-index:9;transition:opacity .5s ease}
+.frame24-flashlight-icon.visible{opacity:1}
+
+/* 对话角色图片 */
+.frame24-dialogue-char{position:absolute;opacity:0;pointer-events:none;z-index:18;transition:opacity .5s ease}
+.frame24-dialogue-char.visible{opacity:1}
+
+/* 危险场景红色光晕 */
+.frame24-danger-glow{position:absolute;
+  background:conic-gradient(from -60deg at 50% 50%, 
+    rgba(213, 38, 0, 0) 0deg, 
+    rgba(213, 38, 0, 0.6) 30deg, 
+    rgba(213, 38, 0, 0.8) 60deg, 
+    rgba(213, 38, 0, 0.6) 90deg, 
+    rgba(213, 38, 0, 0) 120deg,
+    transparent 120deg);
+  border-radius:50%;
+  opacity:0;pointer-events:none;z-index:5;transition:opacity .1s ease;
+  -webkit-mask:radial-gradient(circle at 50% 50%, transparent 45%, black 46%, black 100%);
+  mask:radial-gradient(circle at 50% 50%, transparent 45%, black 46%, black 100%)}
+.frame24-danger-glow.visible{opacity:1;animation:hitFlash 2.5s ease-out forwards}
+@keyframes hitFlash{0%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+
+/* 战斗教程弹窗 */
+.frame24-tutorial-modal{position:absolute;left:0;top:0;width:100%;height:100%;
+  display:flex;justify-content:center;align-items:center;z-index:25;
+  opacity:0;pointer-events:none}
+.frame24-tutorial-modal.visible{opacity:1;pointer-events:auto}
+.frame24-tutorial-box{width:calc(100vh * 859/750);height:calc(100vh * 530/750);
+  background:#717171;border-radius:calc(100vh * 10/750);border:calc(100vh * 5/750) solid #545454;
+  display:flex;flex-direction:column;align-items:center;padding:calc(100vh * 20/750)}
+.frame24-tutorial-title{font-size:calc(100vh * 48/750);font-family:HYYouYuan;font-weight:800;
+  background:linear-gradient(180deg, #fff 0%, #3CB7B5 100%);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;margin-bottom:calc(100vh * 10/750)}
+.frame24-tutorial-img{width:calc(100vh * 734/750);height:calc(100vh * 413/750);
+  border-radius:calc(100vh * 10/750);border:calc(100vh * 2/750) solid rgba(255,255,255,0.51);
+  object-fit:cover}
+.frame24-tutorial-text{color:#fff;font-size:calc(100vh * 19.44/750);font-family:FZLanTingYuanS-M-GB;
+  text-align:center;margin-top:calc(100vh * 15/750);letter-spacing:calc(100vh * 1.38/750)}
+.frame24-tutorial-hint{color:rgba(255,255,255,0.46);font-size:calc(100vh * 19.44/750);
+  font-family:FZLanTingYuanS-M-GB;text-align:center;margin-top:calc(100vh * 10/750)}
+
+/* 武器选择高亮 */
+.frame24-weapon-select{position:absolute;z-index:21;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.frame24-weapon-select.visible{opacity:1}
+.frame24-weapon-img{position:absolute;left:0;top:0;width:100%;height:100%;border:calc(100vh * 3/750) solid #FFCC00}
+.frame24-weapon-border{position:absolute;border:solid #FFCC00;pointer-events:none;box-sizing:border-box}
+.frame24-weapon-border-1{left:calc(100vh * -8/750);top:calc(100vh * -7/750);
+  width:calc(100% + 100vh * 16/750);height:calc(100% + 100vh * 14/750);border-width:calc(100vh * 1/750);
+  border-color:rgba(255,204,0,0.73)}
+.frame24-weapon-border-2{left:calc(100vh * -19/750);top:calc(100vh * -11/750);
+  width:calc(100% + 100vh * 38/750);height:calc(100% + 100vh * 22/750);border-width:calc(100vh * 1/750);
+  border-color:rgba(255,204,0,0.50)}
+.frame24-weapon-arrow{position:absolute;z-index:22;opacity:0;pointer-events:none;transition:opacity .3s ease;
+  width:calc(100vh * 157/750);height:calc(100vh * 134/750)}
+.frame24-weapon-arrow.visible{opacity:1;animation:arrowBounce 1s ease-in-out infinite}
+
+/* 攻击目标高亮 */
+.frame24-attack-target{position:absolute;z-index:21;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.frame24-attack-target.visible{opacity:1}
+.frame24-attack-img{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:calc(100vh * 80/750);
+  border:calc(100vh * 3/750) solid #FFCC00}
+.frame24-attack-border{position:absolute;border-radius:9999px;border:solid;pointer-events:none;box-sizing:border-box}
+.frame24-attack-border-1{left:calc(100vh * -18/750);top:calc(100vh * -17/750);
+  width:calc(100% + 100vh * 36/750);height:calc(100% + 100vh * 34/750);
+  border-width:calc(100vh * 2/750);border-color:rgba(255,204,0,0.51)}
+.frame24-attack-border-2{left:calc(100vh * -34/750);top:calc(100vh * -33/750);
+  width:calc(100% + 100vh * 68/750);height:calc(100% + 100vh * 66/750);
+  border-width:calc(100vh * 1/750);border-color:rgba(255,204,0,0)}
+.frame24-attack-arrow{position:absolute;z-index:22;opacity:0;pointer-events:none;transition:opacity .3s ease;
+  width:calc(100vh * 157/750);height:calc(100vh * 134/750)}
+.frame24-attack-arrow.visible{opacity:1;animation:arrowBounce 1s ease-in-out infinite}
+@keyframes arrowBounce{0%,100%{transform:translateY(0) rotate(var(--arrow-rotate,0deg))}
+  50%{transform:translateY(calc(100vh * -10/750)) rotate(var(--arrow-rotate,0deg))}}
+
+/* 胜利横幅 */
+.frame24-victory-banner{position:absolute;z-index:15;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.frame24-victory-banner.visible{opacity:1;animation:victoryPop .5s ease-out}
+.frame24-victory-banner.visible.no-anim{animation:none}
+@keyframes victoryPop{0%{transform:scale(0.5);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* 装备选择高亮 */
+.frame24-equip-select{position:absolute;z-index:21;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.frame24-equip-select.visible{opacity:1}
+.frame24-equip-img{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:calc(100vh * 7/750);
+  border:calc(100vh * 3/750) solid #FFCC00}
+.frame24-equip-border{position:absolute;border-radius:calc(100vh * 10/750);border:solid;pointer-events:none;box-sizing:border-box}
+.frame24-equip-border-1{left:calc(100vh * -11/750);top:calc(100vh * -13/750);
+  width:calc(100% + 100vh * 22/750);height:calc(100% + 100vh * 26/750);
+  border-width:calc(100vh * 1/750);border-color:rgba(255,204,0,0.51)}
+.frame24-equip-border-2{left:calc(100vh * -19/750);top:calc(100vh * -22/750);
+  width:calc(100% + 100vh * 38/750);height:calc(100% + 100vh * 44/750);
+  border-width:calc(100vh * 1/750);border-color:rgba(255,204,0,0.16)}
+.frame24-equip-arrow{position:absolute;z-index:22;opacity:0;pointer-events:none;transition:opacity .3s ease;
+  width:calc(100vh * 157/750);height:calc(100vh * 134/750)}
+.frame24-equip-arrow.visible{opacity:1;animation:arrowBounce 1s ease-in-out infinite}
+
+/* NPC 头像 (圆形) */
+.frame24-npc-head{position:absolute;border-radius:calc(100vh * 80/750);z-index:10;
+  opacity:0;pointer-events:none;transition:opacity .5s ease}
+.frame24-npc-head.visible{opacity:1}
+
+/* 底部箭头按钮 */
+.frame24-bottom-arrow{position:absolute;border-radius:calc(100vh * 6/750);z-index:1;
+  opacity:0;pointer-events:none}
+.frame24-bottom-arrow.visible{opacity:1}
+
+/* 漂浮物品 */
+.frame24-floating-item{position:absolute;z-index:15;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.frame24-floating-item.visible{opacity:1;animation:floatBounce 2s ease-in-out infinite}
+@keyframes floatBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(100vh * -10/750))}}
+
+/* 高亮箭头 */
+.frame24-highlight-arrow{position:absolute;z-index:16;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.frame24-highlight-arrow.visible{opacity:1;animation:arrowPulse 1s ease-in-out infinite}
+@keyframes arrowPulse{0%,100%{opacity:1}50%{opacity:0.6}}
+
+/* 胜利横幅高亮边框 */
+.frame24-victory-banner.highlight{border:calc(100vh * 3/750) solid #FFCC00;border-radius:calc(100vh * 10/750);
+  box-shadow:0 0 calc(100vh * 15/750) rgba(255,204,0,0.5)}
+
+/* Frame 24 左侧提示框 */
+.frame24-prompt{position:absolute;left:calc(100vh * 30/750);top:calc(100vh * 264/750);
+  width:calc(100vh * 378/750);height:calc(100vh * 137/750);opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity .5s ease,transform .5s ease,visibility .5s ease;transform:translateX(0)}
+.frame24-prompt.visible{opacity:1;pointer-events:auto;visibility:visible}
+.frame24-prompt.hide-fast{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.frame24-prompt-bg{position:absolute;left:calc(100vh * 30/750);top:calc(100vh * 69/750);z-index:0}
+.frame24-prompt-deco1{position:absolute;left:calc(100vh * 114/750);top:calc(100vh * 16/750);z-index:2}
+.frame24-prompt-deco2{position:absolute;left:calc(100vh * 124.15/750);top:calc(100vh * 33.77/750);z-index:2}
+.frame24-prompt-glow{position:absolute;width:calc(100vh * 232/750);height:calc(100vh * 15/750);
+  left:calc(100vh * 111/750);top:calc(100vh * 93/750);
+  background:#00FF37;border-radius:calc(100vh * 17/750);filter:blur(calc(100vh * 21/750));z-index:0}
+.frame24-prompt-text{position:absolute;left:calc(100vh * 123/750);top:calc(100vh * 69/750);
+  width:calc(100vh * 210/750);z-index:3;
+  background:#fff;color:transparent;-webkit-background-clip:text;background-clip:text;
+  font-size:calc(100vh * 22/750);font-family:"FZLanTingYuanS-M-GB","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;letter-spacing:1.38px}
+
+/* Frame 24 黄色描边点击区域 - 和240x50进入按钮大小位置一致 */
+.frame24-yellow-zone{position:absolute;left:calc(100vh * 875/750);top:calc(100vh * 316/750);
+  width:calc(100vh * 240/750);height:calc(100vh * 50/750);
+  border:calc(100vh * 3/750) solid rgba(255,204,0,.7);border-radius:calc(100vh * 12/750);
+  cursor:pointer;z-index:10;opacity:0;pointer-events:none;
+  transition:opacity .5s ease;
+  box-shadow:0 0 calc(100vh * 15/750) rgba(255,204,0,.2),inset 0 0 calc(100vh * 10/750) rgba(255,204,0,.1)}
+.frame24-yellow-zone.visible{opacity:1;pointer-events:auto}
+.frame24-yellow-zone.visible .frame24-yellow-glow{animation:yellowPulse 2s ease-in-out infinite}
+.frame24-yellow-glow{position:absolute;inset:calc(100vh * -6/750);border-radius:calc(100vh * 15/750);
+  border:calc(100vh * 2/750) solid rgba(255,204,0,.4);
+  box-shadow:0 0 calc(100vh * 25/750) rgba(255,204,0,.3),0 0 calc(100vh * 50/750) rgba(255,204,0,.15);
+  opacity:0;transition:opacity .3s ease}
+@keyframes yellowPulse{0%,100%{opacity:.4;box-shadow:0 0 calc(100vh * 25/750) rgba(255,204,0,.3),0 0 calc(100vh * 50/750) rgba(255,204,0,.15)}
+  50%{opacity:1;box-shadow:0 0 calc(100vh * 35/750) rgba(255,204,0,.5),0 0 calc(100vh * 70/750) rgba(255,204,0,.25)}}
+
+/* Yellow zone click highlight effect */
+.frame24-yellow-zone.click-flash{animation:yellowClickFlash .5s ease-out}
+.frame24-yellow-zone.click-flash .frame24-yellow-glow{opacity:1 !important;animation:yellowClickGlow .5s ease-out !important}
+@keyframes yellowClickFlash{0%{border-color:rgba(255,220,50,1);box-shadow:0 0 calc(100vh * 30/750) rgba(255,220,50,.8),inset 0 0 calc(100vh * 20/750) rgba(255,220,50,.4)}
+  50%{border-color:rgba(255,255,150,1);box-shadow:0 0 calc(100vh * 50/750) rgba(255,255,150,.9),inset 0 0 calc(100vh * 30/750) rgba(255,255,150,.5)}
+  100%{border-color:rgba(255,204,0,.7);box-shadow:0 0 calc(100vh * 15/750) rgba(255,204,0,.2),inset 0 0 calc(100vh * 10/750) rgba(255,204,0,.1)}}
+@keyframes yellowClickGlow{0%{opacity:1;box-shadow:0 0 calc(100vh * 60/750) rgba(255,230,50,1),0 0 calc(100vh * 100/750) rgba(255,230,50,.6)}
+  100%{opacity:.4;box-shadow:0 0 calc(100vh * 25/750) rgba(255,204,0,.3),0 0 calc(100vh * 50/750) rgba(255,204,0,.15)}}
+
+/* Yellow zone click particle burst */
+.yellow-click-particle{position:absolute;width:calc(100vh * 8/750);height:calc(100vh * 8/750);
+  border-radius:50%;background:radial-gradient(circle,#FFE066 0%,#FFCC00 60%,transparent 100%);
+  pointer-events:none;z-index:15}
+.yellow-click-particle.burst{animation:yellowParticleBurst .7s ease-out forwards}
+@keyframes yellowParticleBurst{0%{transform:translate(0,0) scale(1);opacity:1}
+  100%{opacity:0;transform:var(--burst-end) scale(0)}}
+
+/* 181x154 可点击图片 - 设计稿位置 left:972 top:341 */
+.frame24-action-img-wrap{position:absolute;left:calc(100vh * 972/750);top:calc(100vh * 341/750);
+  width:calc(100vh * 181/750);height:calc(100vh * 154/750);
+  cursor:pointer;z-index:20;opacity:0;pointer-events:none;
+  transition:opacity .5s ease}
+.frame24-action-img-wrap.visible{opacity:1;pointer-events:auto}
+.frame24-action-img{width:100%;height:100%;object-fit:contain;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .3s ease}
+.frame24-action-img-wrap:hover .frame24-action-img{transform:scale(1.05);
+  filter:brightness(1.15) drop-shadow(0 0 calc(100vh * 8/750) rgba(255,204,0,.5))}
+
+/* Click dynamic effect for 181x154 image */
+.frame24-action-img.click-bounce{animation:actionImgBounce .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes actionImgBounce{0%{transform:scale(1)}15%{transform:scale(.88)}40%{transform:scale(1.12)}60%{transform:scale(.96)}80%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+/* Action image ripple effect */
+.frame24-action-ripple{position:absolute;inset:0;border-radius:calc(100vh * 8/750);pointer-events:none;opacity:0;z-index:12}
+.frame24-action-ripple.active{animation:actionRipple .8s ease-out forwards}
+@keyframes actionRipple{0%{opacity:.6;box-shadow:0 0 0 0 rgba(255,204,0,.6);transform:scale(.95)}
+  60%{opacity:.3;box-shadow:0 0 0 calc(100vh * 20/750) rgba(255,204,0,.2);transform:scale(1)}
+  100%{opacity:0;box-shadow:0 0 0 calc(100vh * 35/750) rgba(255,204,0,0);transform:scale(1)}}
+
+/* Action image shine sweep on click */
+.frame24-action-img-wrap.click-shine::after{content:'';position:absolute;inset:0;z-index:13;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.7) 45%,rgba(255,230,150,.5) 50%,rgba(255,255,255,.7) 55%,transparent 70%);
+  animation:actionShineSweep .6s ease-out forwards;border-radius:calc(100vh * 8/750)}
+@keyframes actionShineSweep{0%{transform:translateX(-100%);opacity:0}15%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+
+/* 进入按钮 240x50 - 设计稿位置 left:875 top:316 */
+.frame24-enter-btn{position:absolute;left:calc(100vh * 875/750);top:calc(100vh * 316/750);
+  width:calc(100vh * 240/750);height:calc(100vh * 50/750);z-index:11;opacity:0;pointer-events:none;
+  transition:opacity .5s ease;cursor:pointer}
+.frame24-enter-btn.visible{opacity:1;pointer-events:auto;animation:enterBtnPulse 2s ease-in-out infinite}
+.frame24-enter-btn img{width:100%}
+@keyframes enterBtnPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.05);filter:brightness(1.2)}}
+
+/* 大箭头 (227x170 上下移动) */
+.frame24-big-arrow{position:absolute;left:calc(100vh * 926/750);top:calc(100vh * 100/750);
+  width:calc(100vh * 227/750);height:calc(100vh * 170/750);opacity:0;pointer-events:none;
+  transition:opacity .5s ease;z-index:15}
+.frame24-big-arrow.visible{opacity:1;animation:bigArrowBounce 1.2s ease-in-out infinite}
+@keyframes bigArrowBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(100vh * 15/750))}}
+
+/* NPC头像 (在左侧提示框内) */
+.frame24-avatar{position:absolute;left:calc(100vh * 42/750);top:calc(100vh * 272/750);
+  width:calc(100vh * 107/750);z-index:11;opacity:0;visibility:hidden;
+  transition:opacity .5s ease,visibility .5s ease}
+.frame24-avatar.visible{opacity:1;visibility:visible}
+
+/* 传送点激活提示 */
+.frame24-teleport-notice{position:absolute;left:50%;top:calc(100vh * 120/750);transform:translateX(-50%);
+  display:flex;align-items:center;gap:calc(100vh * 10/750);
+  opacity:0;pointer-events:none;z-index:15;
+  transition:opacity .6s ease,transform .6s ease;transform:translateX(-50%) translateY(calc(100vh * -20/750))}
+.frame24-teleport-notice.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+.frame24-teleport-icon{width:calc(100vh * 101/750);height:calc(100vh * 105/750)}
+.frame24-teleport-text{height:calc(100vh * 45/750)}
+
+/* 物品选择遮罩 */
+.frame24-item-select-overlay{position:absolute;left:0;top:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.58);z-index:20;opacity:0;pointer-events:none;
+  transition:opacity .4s ease}
+.frame24-item-select-overlay.visible{opacity:1}
+
+/* 物品选择高亮包裹 */
+.frame24-item-select-wrap{position:absolute;z-index:21;opacity:0;pointer-events:none;
+  transition:opacity .3s ease}
+.frame24-item-select-wrap.visible{opacity:1}
+
+/* 被选中的物品图片 */
+.frame24-selected-item{position:absolute;left:0;top:0;width:100%;height:100%}
+
+/* 黄色选中边框 (三层) */
+.frame24-select-border{position:absolute;border-style:solid;pointer-events:none;box-sizing:border-box}
+.frame24-select-border-1{left:calc(100vh * -2/750);top:calc(100vh * -2/750);
+  width:calc(100% + 100vh * 4/750);height:calc(100% + 100vh * 4/750);
+  border-width:calc(100vh * 3/750);border-color:#FFCC00}
+.frame24-select-border-2{left:calc(100vh * -22/750);top:calc(100vh * -11/750);
+  width:calc(100% + 100vh * 44/750);height:calc(100% + 100vh * 22/750);
+  border-width:calc(100vh * 3/750);border-color:rgba(255,204,0,0.47)}
+.frame24-select-border-3{left:calc(100vh * -39/750);top:calc(100vh * -25/750);
+  width:calc(100% + 100vh * 78/750);height:calc(100% + 100vh * 50/750);
+  border-width:calc(100vh * 1/750);border-color:rgba(255,204,0,0.24)}
+
+/* 物品预览图 */
+.frame24-item-preview{position:absolute;z-index:22;opacity:0;pointer-events:none;
+  transition:opacity .3s ease .1s}
+.frame24-item-preview.visible{opacity:1}
+
+/* Guide prompt quick hide for transition */
+.guide-prompt.quick-hide{animation:promptQuickHide .35s ease-out forwards}
+@keyframes promptQuickHide{0%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(calc(100vh * -50/750))}}
+
+/* ============ Debug Panel ============ */
+.debug-panel{position:fixed;top:10px;right:10px;z-index:9999;font-family:Arial,sans-serif}
+.debug-toggle{width:40px;height:40px;background:rgba(0,0,0,0.7);border:2px solid #4CAF50;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font-size:20px;transition:all .2s;user-select:none}
+.debug-toggle:hover{background:rgba(76,175,80,0.3);transform:scale(1.1)}
+.debug-content{display:none;position:absolute;top:50px;right:0;width:220px;
+  background:rgba(0,0,0,0.9);border:1px solid #4CAF50;border-radius:8px;padding:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.5)}
+.debug-content.visible{display:block}
+.debug-title{color:#4CAF50;font-size:14px;font-weight:bold;margin-bottom:10px;
+  text-align:center;border-bottom:1px solid #333;padding-bottom:8px}
+.debug-row{margin-bottom:10px;display:flex;gap:6px;align-items:center}
+.debug-row label{color:#fff;font-size:12px;flex:1}
+.debug-row label span{color:#4CAF50;font-weight:bold}
+.debug-row input{width:80px;padding:6px 8px;border:1px solid #555;border-radius:4px;
+  background:#222;color:#fff;font-size:12px;outline:none}
+.debug-row input:focus{border-color:#4CAF50}
+.debug-row button{padding:6px 12px;border:none;border-radius:4px;cursor:pointer;
+  font-size:12px;transition:all .2s;background:#4CAF50;color:#fff}
+.debug-row button:hover{background:#45a049;transform:scale(1.02)}
+.debug-row button:active{transform:scale(0.98)}
+.debug-btns{justify-content:space-between}
+.debug-btns button{flex:1}
+.debug-info{color:#888;font-size:11px;margin-top:8px;padding-top:8px;border-top:1px solid #333;
+  max-height:60px;overflow-y:auto;line-height:1.4}
